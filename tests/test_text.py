@@ -16,7 +16,11 @@ def learn(rows, ask):
     [
         ([("Hone Albert", "Al"), ("Aysu Polat", "Po")], "Tara Bose", "Bo"),
         ([("Asha Rao", "arao"), ("Ravi Das", "rdas"), ("Meera Iyer", "miyer")], "Kabir Khan", "kkhan"),
-        ([("check ORD-1234 now", "ORD-1234"), ("my ORD-998 is late, call 22", "ORD-998")], "where is ORD-5?", "ORD-5"),
+        (
+            [("check ORD-1234 now", "ORD-1234"), ("my ORD-998 is late, call 22", "ORD-998"), ("ORD-31!", "ORD-31")],
+            "where is ORD-5?",
+            "ORD-5",
+        ),
         (
             [("2026-12-30T06:25:57Z", "Dec 2026"), ("2025-04-15T09:44:40Z", "Apr 2025")],
             "2024-01-02T01:01:01Z",
@@ -30,8 +34,8 @@ def test_learns_common_text_rules(rows, ask, want):
 
 
 def test_one_example_leaves_doubt():
-    # "Al" could be the first two letters of the last name or characters 6 and 7.
-    _, doubt = learn([("Hone Albert", "Al")], "Christopher Bose")
+    # "Hone" could be the first word or everything before the space or the first run of letters.
+    _, doubt = learn([("Hone Albert", "Hone")], "Mary-Ann Li")
     assert doubt.share > 0.05
 
 
