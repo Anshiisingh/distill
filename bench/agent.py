@@ -38,10 +38,17 @@ def schema(case: Case) -> list[dict[str, Any]]:
     ]
 
 
-def chat(url: str, messages: list[dict[str, Any]], tools: list[dict[str, Any]], seed: int, temperature: float) -> Any:
+def chat(
+    url: str,
+    messages: list[dict[str, Any]],
+    tools: list[dict[str, Any]],
+    seed: int,
+    temperature: float,
+    room: int = 400,
+) -> Any:
     body = {
-        "messages": messages, "tools": tools, "temperature": temperature, "seed": seed,
-        "max_tokens": 400, "cache_prompt": True,
+        "messages": messages, **({"tools": tools} if tools else {}), "temperature": temperature, "seed": seed,
+        "max_tokens": room, "cache_prompt": True,
     }  # fmt: skip
     req = urllib.request.Request(
         url + "/v1/chat/completions", json.dumps(body).encode(), {"Content-Type": "application/json"}
