@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 from distill.compiler import Compiled, recorded
@@ -10,6 +11,8 @@ from distill.helpers import NotCovered
 from distill.hole import Hole
 from distill.learn import is_num
 from distill.program import Choice, Facts
+
+COPY = re.compile(r"^\w+(\['\w+'\])*$")
 
 
 def _limits(e: Expr) -> list[Cmp]:
@@ -51,15 +54,21 @@ def scales(done: Compiled) -> list[dict[str, Any]]:
 
 
 def _scale(hole: Hole, cmp: Cmp, points: list[dict[str, Any]]) -> dict[str, Any] | None:
-    below = [p["value"] for p in points if p["value"] <= cmp.b.value]
-    above = [p["value"] for p in points if p["value"] >= cmp.b.value]
-    if not below or not above:
+    up = cmp.op.startswith(">")
+    passed = [p["value"] for p in points if _passes(cmp, p["value"])]
+    failed = [p["value"] for p in points if not _passes(cmp, p["value"])]
+    if not passed or not failed:
         return None
+    low, high = (max(failed), min(passed)) if up else (max(passed), min(failed))
     rivals = sorted({c.b.value for _, e in hole.options for c in _limits(e) if c.a == cmp.a})
     return {
         "about": hole.label, "fact": cmp.a.py(), "limit": cmp.b.value, "op": cmp.op, "points": points,
-        "low": max(below), "high": min(above), "rivals": rivals,
+        "low": low, "high": high, "rivals": rivals,
     }  # fmt: skip
+
+
+def _passes(cmp: Cmp, v: float) -> bool:
+    return Cmp(cmp.op, Const(v), cmp.b).ev({})
 
 
 def _try(e: Expr, facts: Facts) -> Any:
@@ -71,11 +80,19 @@ def _try(e: Expr, facts: Facts) -> Any:
 
 def code_lines(done: Compiled, limit: float) -> list[dict[str, Any]]:
     """The written code, with the open question that belongs to each line."""
-    questions = [q for q in done.program.open_questions(20) if q["open"] > limit]
+    # A value that is simply copied is not worth a question, even if a longer rule would copy it too.
+    questions = [q for q in done.program.open_questions(20) if q["open"] > limit and not COPY.match(q["rule"])]
     out = []
     for text in done.program.source().rstrip().split("\n"):
-        hit = next((q for q in questions if q["rule"] in text and q["rule"] != "True"), None)
+        hit = next((q for q in questions if q["rule"] in text and _belongs(q["about"], text)), None)
         if hit:
             questions.remove(hit)
         out.append({"text": text, "question": hit})
     return out
+
+
+def _belongs(about: str, line: str) -> bool:
+    if about.startswith("whether"):
+        return line.lstrip().startswith(("if ", "elif "))
+    param, tool = about.split(" of ")
+    return f"tools.{tool}(" in line and f"{param}=" in line or line.lstrip().startswith(f"{param}=")

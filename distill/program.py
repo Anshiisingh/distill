@@ -245,11 +245,11 @@ class Program:
             lines: list[str] = []
             for i, (when, writes) in enumerate(step.branches):
                 lines.append(f"    {'elif' if i else 'if'} {when.best.py()}:")
-                lines += ["        " + self._call(w) for w in writes]
+                lines += [line for w in writes for line in self._call(w, "        ")]
             if step.branches and step.otherwise:
                 lines.append("    else:")
             pad = "        " if step.branches else "    "
-            lines += [pad + self._call(w) for w in step.otherwise]
+            lines += [line for w in step.otherwise for line in self._call(w, pad)]
             # Choosing an item is long to read, so it gets a name when it is used twice.
             picks = {e.py() for h in _holes(step) for e in _parts(h.best) if isinstance(e, Pick)}
             for text in sorted(picks, key=len, reverse=True):
@@ -271,10 +271,14 @@ class Program:
         if step.when.best != Const(True):
             out.append(f"        if {step.when.best.py()}:")
             pad = "            "
-        return [*out, pad + self._call(step.write)]
+        return [*out, *self._call(step.write, pad)]
 
-    def _call(self, w: Write) -> str:
-        return f"tools.{w.tool}({', '.join(f'{p}={h.best.py()}' for p, h in w.args.items())})"
+    def _call(self, w: Write, pad: str) -> list[str]:
+        args = [f"{p}={h.best.py()}" for p, h in w.args.items()]
+        line = f"{pad}tools.{w.tool}({', '.join(args)})"
+        if len(line) <= 110:
+            return [line]
+        return [f"{pad}tools.{w.tool}(", *(f"{pad}    {a}," for a in args), f"{pad})"]
 
     def open_questions(self, limit: int = 6) -> list[dict[str, Any]]:
         """Where the past runs leave more than one rule standing, most open first."""
