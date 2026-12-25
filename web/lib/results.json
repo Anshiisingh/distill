@@ -1,5 +1,326 @@
 {
- "agent": [],
+ "agent": [
+  {
+   "job": "refunds",
+   "title": "Refund requests",
+   "unseen": false,
+   "runs": 15,
+   "agent_right": 15,
+   "agent_seconds": 65.2,
+   "agent_tokens": 1471,
+   "right": 120,
+   "wrong": 28,
+   "asked": 52,
+   "wrong_if_never_asking": 41,
+   "asks": 200,
+   "odd": 0,
+   "model": {
+    "right": 200,
+    "wrong": 0,
+    "gave_up": 0
+   },
+   "both": {
+    "right": 159,
+    "wrong": 0,
+    "asked": 41
+   }
+  },
+  {
+   "job": "invoices",
+   "title": "Supplier invoices",
+   "unseen": false,
+   "runs": 15,
+   "agent_right": 14,
+   "agent_seconds": 71.5,
+   "agent_tokens": 1449,
+   "right": 101,
+   "wrong": 50,
+   "asked": 49,
+   "wrong_if_never_asking": 70,
+   "asks": 200,
+   "odd": 1,
+   "model": {
+    "right": 191,
+    "wrong": 9,
+    "gave_up": 0
+   },
+   "both": {
+    "right": 130,
+    "wrong": 9,
+    "asked": 61
+   }
+  },
+  {
+   "job": "leave",
+   "title": "Leave requests",
+   "unseen": false,
+   "runs": 15,
+   "agent_right": 15,
+   "agent_seconds": 54.9,
+   "agent_tokens": 1477,
+   "right": 157,
+   "wrong": 27,
+   "asked": 16,
+   "wrong_if_never_asking": 39,
+   "asks": 200,
+   "odd": 0,
+   "model": {
+    "right": 200,
+    "wrong": 0,
+    "gave_up": 0
+   },
+   "both": {
+    "right": 161,
+    "wrong": 0,
+    "asked": 39
+   }
+  },
+  {
+   "job": "expenses",
+   "title": "Expense reports",
+   "unseen": false,
+   "runs": 15,
+   "agent_right": 15,
+   "agent_seconds": 67.3,
+   "agent_tokens": 1427,
+   "right": 200,
+   "wrong": 0,
+   "asked": 0,
+   "wrong_if_never_asking": 0,
+   "asks": 200,
+   "odd": 0,
+   "model": {
+    "right": 200,
+    "wrong": 0,
+    "gave_up": 0
+   },
+   "both": {
+    "right": 200,
+    "wrong": 0,
+    "asked": 0
+   }
+  },
+  {
+   "job": "restock",
+   "title": "Restocking a warehouse",
+   "unseen": false,
+   "runs": 15,
+   "agent_right": 14,
+   "agent_seconds": 89.4,
+   "agent_tokens": 1529,
+   "right": 200,
+   "wrong": 0,
+   "asked": 0,
+   "wrong_if_never_asking": 0,
+   "asks": 200,
+   "odd": 1,
+   "model": {
+    "right": 33,
+    "wrong": 167,
+    "gave_up": 0
+   },
+   "both": {
+    "right": 33,
+    "wrong": 0,
+    "asked": 167
+   }
+  },
+  {
+   "job": "new_staff",
+   "title": "Accounts for new staff",
+   "unseen": false,
+   "runs": 15,
+   "agent_right": 13,
+   "agent_seconds": 54.9,
+   "agent_tokens": 1342,
+   "right": 200,
+   "wrong": 0,
+   "asked": 0,
+   "wrong_if_never_asking": 0,
+   "asks": 200,
+   "odd": 2,
+   "model": {
+    "right": 199,
+    "wrong": 1,
+    "gave_up": 0
+   },
+   "both": {
+    "right": 199,
+    "wrong": 0,
+    "asked": 1
+   }
+  },
+  {
+   "job": "rooms",
+   "title": "Meeting rooms",
+   "unseen": false,
+   "runs": 15,
+   "agent_right": 15,
+   "agent_seconds": 52.3,
+   "agent_tokens": 1383,
+   "right": 184,
+   "wrong": 0,
+   "asked": 16,
+   "wrong_if_never_asking": 0,
+   "asks": 200,
+   "odd": 0,
+   "model": {
+    "right": 184,
+    "wrong": 0,
+    "gave_up": 16
+   },
+   "both": {
+    "right": 184,
+    "wrong": 0,
+    "asked": 16
+   }
+  },
+  {
+   "job": "parcels",
+   "title": "Where is my parcel",
+   "unseen": false,
+   "runs": 15,
+   "agent_right": 15,
+   "agent_seconds": 54.1,
+   "agent_tokens": 1359,
+   "right": 184,
+   "wrong": 0,
+   "asked": 16,
+   "wrong_if_never_asking": 16,
+   "asks": 200,
+   "odd": 0,
+   "model": {
+    "right": 155,
+    "wrong": 45,
+    "gave_up": 0
+   },
+   "both": {
+    "right": 139,
+    "wrong": 0,
+    "asked": 61
+   }
+  },
+  {
+   "job": "complaints",
+   "title": "Sorting complaints by mood",
+   "unseen": false,
+   "runs": 15,
+   "agent_right": 15,
+   "agent_seconds": 37.0,
+   "agent_tokens": 692,
+   "failed": "priority of set_priority",
+   "model": {
+    "right": 200,
+    "wrong": 0,
+    "gave_up": 0
+   },
+   "both": {
+    "right": 0,
+    "wrong": 0,
+    "asked": 200
+   }
+  },
+  {
+   "job": "library",
+   "title": "Library returns",
+   "unseen": true,
+   "runs": 15,
+   "agent_right": 15,
+   "agent_seconds": 101.2,
+   "agent_tokens": 1806,
+   "right": 179,
+   "wrong": 0,
+   "asked": 21,
+   "wrong_if_never_asking": 14,
+   "asks": 200,
+   "odd": 0,
+   "model": {
+    "right": 200,
+    "wrong": 0,
+    "gave_up": 0
+   },
+   "both": {
+    "right": 186,
+    "wrong": 0,
+    "asked": 14
+   }
+  },
+  {
+   "job": "quotes",
+   "title": "Price quotes",
+   "unseen": true,
+   "runs": 15,
+   "agent_right": 14,
+   "agent_seconds": 97.0,
+   "agent_tokens": 1875,
+   "right": 132,
+   "wrong": 0,
+   "asked": 68,
+   "wrong_if_never_asking": 0,
+   "asks": 200,
+   "odd": 2,
+   "model": {
+    "right": 200,
+    "wrong": 0,
+    "gave_up": 0
+   },
+   "both": {
+    "right": 132,
+    "wrong": 0,
+    "asked": 68
+   }
+  },
+  {
+   "job": "reminders",
+   "title": "Payment reminders",
+   "unseen": true,
+   "runs": 15,
+   "agent_right": 15,
+   "agent_seconds": 91.5,
+   "agent_tokens": 1620,
+   "right": 190,
+   "wrong": 0,
+   "asked": 10,
+   "wrong_if_never_asking": 0,
+   "asks": 200,
+   "odd": 0,
+   "model": {
+    "right": 126,
+    "wrong": 74,
+    "gave_up": 0
+   },
+   "both": {
+    "right": 126,
+    "wrong": 0,
+    "asked": 74
+   }
+  },
+  {
+   "job": "contacts",
+   "title": "Importing contacts",
+   "unseen": true,
+   "runs": 15,
+   "agent_right": 15,
+   "agent_seconds": 56.5,
+   "agent_tokens": 804,
+   "right": 200,
+   "wrong": 0,
+   "asked": 0,
+   "wrong_if_never_asking": 0,
+   "asks": 200,
+   "odd": 0,
+   "model": {
+    "right": 200,
+    "wrong": 0,
+    "gave_up": 0
+   },
+   "both": {
+    "right": 200,
+    "wrong": 0,
+    "asked": 0
+   }
+  }
+ ],
  "prose": [
   {
    "examples": 1,
@@ -292,10 +613,10 @@
   "total": {
    "early": 10796,
    "early_wrong": 8,
-   "late": 10372,
+   "late": 10379,
    "late_wrong": 533,
-   "agent": 14832,
-   "agent_wrong": 790,
+   "agent": 14825,
+   "agent_wrong": 792,
    "false_alarms": 0
   }
  },
@@ -315,30 +636,30 @@
    "runs": 10,
    "tries": 48,
    "no_code": 6,
-   "answered": 0.6961458333333334,
-   "wrong": 0.04204698488702678,
+   "answered": 0.6975,
+   "wrong": 0.03688769414575866,
    "answered_never_asking": 0.8120833333333334,
-   "wrong_never_asking": 0.07875833760903027
+   "wrong_never_asking": 0.06567470497691123
   },
   {
    "slips": 0.0,
    "runs": 20,
    "tries": 48,
    "no_code": 3,
-   "answered": 0.8857291666666667,
-   "wrong": 0.021404210278725157,
+   "answered": 0.8848958333333333,
+   "wrong": 0.013655091230135374,
    "answered_never_asking": 0.9304166666666667,
-   "wrong_never_asking": 0.032915360501567396
+   "wrong_never_asking": 0.025974025974025976
   },
   {
    "slips": 0.0,
    "runs": 40,
    "tries": 48,
    "no_code": 4,
-   "answered": 0.9028125,
-   "wrong": 0.007961232260297681,
+   "answered": 0.903125,
+   "wrong": 0.0014994232987312571,
    "answered_never_asking": 0.9166666666666666,
-   "wrong_never_asking": 0.013068181818181817
+   "wrong_never_asking": 0.006704545454545454
   },
   {
    "slips": 0.05,
@@ -355,30 +676,30 @@
    "runs": 10,
    "tries": 48,
    "no_code": 9,
-   "answered": 0.6259375,
-   "wrong": 0.056581793975703114,
+   "answered": 0.6272916666666667,
+   "wrong": 0.050813683161740286,
    "answered_never_asking": 0.7165625,
-   "wrong_never_asking": 0.08983863933711295
+   "wrong_never_asking": 0.07501090274749236
   },
   {
    "slips": 0.05,
    "runs": 20,
    "tries": 48,
    "no_code": 5,
-   "answered": 0.8445833333333334,
-   "wrong": 0.02997039960532807,
+   "answered": 0.84375,
+   "wrong": 0.02185185185185185,
    "answered_never_asking": 0.88875,
-   "wrong_never_asking": 0.04102203469292077
+   "wrong_never_asking": 0.03375527426160337
   },
   {
    "slips": 0.05,
    "runs": 40,
    "tries": 48,
    "no_code": 4,
-   "answered": 0.8936458333333334,
-   "wrong": 0.012588879822823173,
+   "answered": 0.8939583333333333,
+   "wrong": 0.006059193661151247,
    "answered_never_asking": 0.9105208333333333,
-   "wrong_never_asking": 0.020249399382221714
+   "wrong_never_asking": 0.013842809747168516
   },
   {
    "slips": 0.15,
@@ -394,11 +715,11 @@
    "slips": 0.15,
    "runs": 10,
    "tries": 48,
-   "no_code": 23,
-   "answered": 0.400625,
-   "wrong": 0.11206448257930317,
-   "answered_never_asking": 0.5044791666666667,
-   "wrong_never_asking": 0.1658063183976874
+   "no_code": 22,
+   "answered": 0.4171875,
+   "wrong": 0.11161048689138577,
+   "answered_never_asking": 0.5253125,
+   "wrong_never_asking": 0.16597263533610945
   },
   {
    "slips": 0.15,

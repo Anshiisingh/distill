@@ -2,7 +2,7 @@
 
 The model sees the same recorded runs as Distill. Its code is tried on those runs, and it gets up to two chances
 to repair what does not match. Then both are tested on new tasks. Start the server with a context of at least
-8,000 tokens per slot.
+12,000 tokens per slot.
 """
 
 from __future__ import annotations
@@ -112,7 +112,7 @@ def one(job: str, rows: list[dict], url: str, asks: int, tries: int) -> dict:
     messages = [{"role": "user", "content": prompt}]
     best, history = None, []
     for _ in range(tries):
-        reply = chat(url, messages, [], 0, 0.3, 2500)
+        reply = chat(url, messages, [], 0, 0.3, 3500)
         text = reply["choices"][0]["message"].get("content") or ""
         found = re.search(r"```(?:python)?\n(.*?)```", text, re.S)
         code = found.group(1) if found else text
@@ -145,7 +145,7 @@ def main() -> None:
         rows = [json.loads(line) for line in f.read_text().splitlines()][: args.runs]
         return one(f.stem, rows, args.url, args.asks, args.tries)
 
-    with ThreadPoolExecutor(2) as pool:
+    with ThreadPoolExecutor(1) as pool:
         for r in pool.map(work, todo):
             done.append(r)
             args.out.write_text(json.dumps(done, indent=1))

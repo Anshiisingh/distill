@@ -1,0 +1,80 @@
+[
+ {
+  "job": "complaints",
+  "right": 0,
+  "wrong": 0,
+  "asked": 200
+ },
+ {
+  "job": "contacts",
+  "right": 200,
+  "wrong": 0,
+  "asked": 0
+ },
+ {
+  "job": "expenses",
+  "right": 200,
+  "wrong": 0,
+  "asked": 0
+ },
+ {
+  "job": "invoices",
+  "right": 130,
+  "wrong": 9,
+  "asked": 61
+ },
+ {
+  "job": "leave",
+  "right": 161,
+  "wrong": 0,
+  "asked": 39
+ },
+ {
+  "job": "library",
+  "right": 186,
+  "wrong": 0,
+  "asked": 14
+ },
+ {
+  "job": "new_staff",
+  "right": 199,
+  "wrong": 0,
+  "asked": 1
+ },
+ {
+  "job": "parcels",
+  "right": 139,
+  "wrong": 0,
+  "asked": 61
+ },
+ {
+  "job": "quotes",
+  "right": 132,
+  "wrong": 0,
+  "asked": 68
+ },
+ {
+  "job": "refunds",
+  "right": 159,
+  "wrong": 0,
+  "asked": 41
+ },
+ {
+  "job": "reminders",
+  "right": 126,
+  "wrong": 0,
+  "asked": 74
+ },
+ {
+  "job": "restock",
+  "right": 33,
+  "wrong": 0,
+  "asked": 167
+ },
+ {
+  "job": "rooms",
+  "right": 184,
+  "wrong": 0,
+  "asked": 16
+ }
+]

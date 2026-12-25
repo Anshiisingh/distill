@@ -22,10 +22,10 @@ export default function Results() {
   return (
     <main className="mx-auto max-w-[1240px] px-4 pb-20 sm:px-8">
       <h1 className="mt-8 max-w-[24ch] text-[clamp(32px,4.6vw,52px)] font-medium leading-[1.05] tracking-tight">
-        Live code was wrong in {t.early_wrong} of {num(t.early)} tasks, until the policy changed
+        Live code was wrong in {t.early_wrong} of {num(t.early)} tasks, before the policy changed
       </h1>
       <p className="mt-4 max-w-[70ch] text-lg text-soft">
-        Then it was wrong in {num(t.late_wrong)} of {num(t.late)}, until the alarm rang. This test used a simulated clerk. The one with a real language model is smaller and comes second.
+        After the change it was wrong in {num(t.late_wrong)} of {num(t.late)}. This test used a simulated clerk. The one with a real language model is smaller and comes second.
       </p>
 
       <section className="mt-12">
@@ -46,7 +46,7 @@ export default function Results() {
                   <td className="pr-4">{pct(j.share)}</td>
                   <td className="pr-4">{j.wrong_before}</td>
                   <td className="pr-4">{j.wrong_after.reduce((a, b) => a + b, 0)}</td>
-                  <td>{j.alarm_after === null ? "never" : `${j.alarm_after} tasks`}{j.alarms < j.went_live && ` (${j.alarms} of ${j.went_live})`}</td>
+                  <td>{j.alarm_after === null ? "never" : `${Math.round(j.alarm_after)} tasks`}{j.alarms < j.went_live && ` (${j.alarms} of ${j.went_live})`}</td>
                 </tr>
               ))}
             </tbody>
@@ -60,7 +60,7 @@ export default function Results() {
       <section className="mt-14">
         <h2 className="text-2xl font-medium">Learning from a real agent</h2>
         <p className="mt-1 max-w-[70ch] text-soft">
-          gpt-oss-20b did each job {ruled[0]?.runs} times on a laptop-class processor. Distill wrote code from those runs, and so did the same model. Both were then tested on 200 new tasks per job.
+          gpt-oss-20b did each job {ruled[0]?.runs} times on a four-core processor without a graphics card. Distill wrote code from those runs, and so did the same model, with up to three tries. Both were then tested on 200 new tasks per job. The third bar acts only when the two programs want the same thing, and asks otherwise.
         </p>
         <p className="mt-3 flex flex-wrap gap-x-6 text-[15px]">
           <span><i className="mr-2 inline-block size-3 bg-mark" />right</span><span><i className="mr-2 inline-block size-3 border border-mark bg-panel" />asks the agent, or gives up</span><span><i className="mr-2 inline-block size-3 bg-hot" />wrong</span>
@@ -75,13 +75,17 @@ export default function Results() {
               )}
               <span className="text-soft">Model</span>
               {a.model ? <Split label={`${a.model.right} right, ${a.model.gave_up} gave up, ${a.model.wrong} wrong`} parts={[[a.model.right ?? 0, "bg-mark"], [a.model.gave_up ?? 0, "border border-mark bg-panel"], [a.model.wrong ?? 0, "bg-hot"]]} /> : <span>no working code</span>}
+              {a.both && a.both.asked < 200 && <>
+                <span className="text-soft">Both agree</span>
+                <Split label={`${a.both.right} right, ${a.both.asked} asked, ${a.both.wrong} wrong`} parts={[[a.both.right, "bg-mark"], [a.both.asked, "border border-mark bg-panel"], [a.both.wrong, "bg-hot"]]} />
+              </>}
             </div>
           ))}
         </div>
       </section>
 
       <section className="mt-14">
-        <h2 className="text-2xl font-medium">Asking removes about half of the mistakes on public examples</h2>
+        <h2 className="text-2xl font-medium">Asking removes a third to a half of the mistakes on public examples</h2>
         <p className="mt-1 max-w-[70ch] text-soft">
           Microsoft&rsquo;s PROSE benchmark has text tasks such as &ldquo;Hone Albert&rdquo; to &ldquo;Al&rdquo;. Every second task was used to choose settings, and these are the others. Distill sees a few examples and answers the rest.
         </p>
@@ -103,7 +107,7 @@ export default function Results() {
           ))}
         </div>
         <p className="mt-4 max-w-[70ch] text-[15px] text-soft">
-          Many of these tasks need rules that Distill does not have, such as rounding to the nearest quarter hour. That is where most remaining mistakes come from, and why new code has to pass a shadow test.
+          Many of these tasks need rules that Distill does not have, such as rounding to the nearest quarter hour. When the real rule is missing, the others can agree on a wrong answer. New code has to pass a shadow test for that reason.
         </p>
       </section>
 

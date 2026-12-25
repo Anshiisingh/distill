@@ -9,3 +9,5 @@ out/
 .ruff_cache/
 .hypothesis/
 data/
+results/raw/
+*.tsbuildinfo

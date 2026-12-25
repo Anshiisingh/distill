@@ -12,11 +12,12 @@ from .unseen import JOBS, UNSEEN
 
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "results"
+RAW = RESULTS / "raw"  # large files that the bench commands write, not kept in the repository
 DOUBT = 0.05
 
 
 def load(name: str):
-    path = RESULTS / name
+    path = next((p for p in (RESULTS / name, RAW / name) if p.exists()), RESULTS / name)
     return json.loads(path.read_text()) if path.exists() else None
 
 
@@ -85,11 +86,12 @@ def first_try() -> dict:
 
 def agent() -> list[dict]:
     model = {r["job"]: r for r in load("model_code.json") or []}
+    both = {r.pop("job"): r for r in load("both.json") or []}
     out = []
     for r in load("agent.json") or []:
         best = (model.get(r["job"]) or {}).get("best") or {}
         written = {k.replace(" ", "_"): best.get(k) for k in ("right", "wrong", "gave up")} if best else None
-        out.append({**{k: v for k, v in r.items() if k != "source"}, "model": written})
+        out.append({**{k: v for k, v in r.items() if k != "source"}, "model": written, "both": both.get(r["job"])})
     return out
 
 
