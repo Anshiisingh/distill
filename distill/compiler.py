@@ -228,6 +228,18 @@ class _Compiler:
                         best = (total, bad)
             if best and votes[frozenset(best[1])] >= 6:
                 break  # different samples keep naming the same runs
+        # A rare but real case looks like a mistake at first. Take each odd run back if a rule can explain it after all.
+        again = bool(best)
+        while best and again:
+            again = False
+            for r in sorted(best[1]):
+                part = [j for j, q in enumerate(rows) if q == r or q not in best[1]]
+                for c, e in learn(Scope([scope.envs[j] for j in part]), [targets[j] for j in part])[:3]:
+                    bad = {rows[j] for j, t in enumerate(targets) if not same(ev(e, scope.envs[j]), t)}
+                    if c + ODD_RUN * len(bad) < best[0]:
+                        best, again = (c + ODD_RUN * len(bad), bad), True
+                if again:
+                    break
         if best and best[1] and best[0] < price:
             raise _Drop(best[1], why or "a lookup")
         if not full and why:

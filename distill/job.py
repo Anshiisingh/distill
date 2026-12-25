@@ -150,7 +150,7 @@ class Job:
             self._compile(out)
         elif self.mode == "shadow" and self.misses and len(self.traces) >= self.misses[-1] + 2:
             self._compile(out)  # the code was wrong, and that run now helps to correct it
-        elif self.mode == "live" and out.by == "agent" and out.events[0].kind == "handed over":
+        elif self.mode != "learning" and out.plan and out.plan.doubt > self.settings.doubt:
             self._refine(out)
 
     def _compile(self, out: Outcome) -> None:
@@ -172,8 +172,8 @@ class Job:
     def _refine(self, out: Outcome) -> None:
         """The agent has settled a case the code was not sure about, which rules some candidates out.
 
-        The code stays live, because it only changes where it used to ask. If the new case does not fit at all,
-        the code stays as it is and the run is kept aside as odd.
+        The checks so far still count, because the code mostly changes where it used to ask, and it goes on being
+        checked. If the new case does not fit at all, the code stays as it is and the run is kept aside as odd.
         """
         assert self.compiled
         try:
@@ -200,3 +200,37 @@ class Job:
         self.misses = []
         self.mode, self.compiled = "learning", None
         self.next_try = max(self.settings.first_runs, len(self.traces))
+
+    # --- keeping it -----------------------------------------------------------------------------------------
+
+    def to_dict(self) -> dict[str, Any]:
+        """Everything needed to go on later. The code is not kept: it is written again from the same runs."""
+        used = {id(t) for t in self.compiled.used} | {id(t) for t, _ in self.compiled.odd} if self.compiled else set()
+        return {
+            "name": self.name,
+            "mode": self.mode,
+            "traces": [t.to_dict() for t in self.traces],
+            "learned_from": [i for i, t in enumerate(self.traces) if id(t) in used],
+            "versions": self.versions,
+            "promotion": _bet_state(self.promotion),
+            "alarm": _bet_state(self.alarm),
+            "next_try": self.next_try,
+            "worried": self.worried,
+            "misses": self.misses,
+        }
+
+    def restore(self, data: dict[str, Any]) -> None:
+        self.mode, self.versions = data["mode"], data["versions"]
+        self.traces = [Trace.from_dict(t) for t in data["traces"]]
+        self.next_try, self.worried, self.misses = data["next_try"], data["worried"], data["misses"]
+        for bet, state in ((self.promotion, data["promotion"]), (self.alarm, data["alarm"])):
+            for key, value in state.items():
+                setattr(bet, key, value)
+        self.compiled = None
+        if data["learned_from"]:
+            runs = [self.traces[i] for i in data["learned_from"]]
+            self.compiled = compile_traces(runs, self.tools_for(runs[-1].task), self.name)
+
+
+def _bet_state(bet: Any) -> dict[str, Any]:
+    return {"money": bet.money, "checks": bet.checks, "wrong": bet.wrong, "parts": bet.parts}
