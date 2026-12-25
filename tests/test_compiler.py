@@ -110,3 +110,18 @@ def test_nothing_is_written_while_planning():
     plan = compile_traces(traces, tools).program.plan({"id": "P9", "sum": 5})
     assert [c.args for c in plan.writes] == [{"id": "P9", "sum": 5}]
     assert written == []
+
+
+def test_a_list_that_is_mostly_short_is_still_a_loop():
+    tools = Toolbox([Tool("list_bills"), Tool("remind", writes=True)])
+    rng, traces = random.Random(5), []
+    for i in range(30):
+        late = [rng.random() < (0.9 if i < 4 else 0.15) for _ in range(3)]
+        bills = [{"bill": f"B{i}{k}", "late": x} for k, x in enumerate(late)]
+        calls = [Call("list_bills", {}, {"bills": bills})] + [
+            Call("remind", {"bill": b["bill"]}, {}) for b in bills if b["late"]
+        ]
+        traces.append(Trace({"n": i}, calls))
+    done = compile_traces(traces, tools)
+    assert not done.odd
+    assert "for x in" in done.program.source()

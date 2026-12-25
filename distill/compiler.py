@@ -260,7 +260,12 @@ class _Compiler:
                 steps.append(self._loop(tool, calls))
                 continue
             if many:
-                raise _Drop(many, f"{tool} was called more than once")
+                # Usually one call, sometimes more: a short list, or an agent that repeated itself?
+                try:
+                    steps.append(self._loop(tool, calls))
+                    continue
+                except (_Drop, CompileError):
+                    raise _Drop(many, f"{tool} was called more than once") from None
             scope = Scope([self.envs[i] for i in used])
             write = Write(tool, {})
             for p in self._params(tool, calls):

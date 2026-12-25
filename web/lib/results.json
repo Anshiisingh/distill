@@ -1,0 +1,431 @@
+{
+ "agent": [],
+ "prose": [
+  {
+   "examples": 1,
+   "tasks": 177,
+   "always": {
+    "tasks": 177,
+    "answered": 0.9350911928283284,
+    "wrong": 0.5055315138918504
+   },
+   "asking": {
+    "tasks": 177,
+    "answered": 0.42042171026927677,
+    "wrong": 0.22548144924958566
+   }
+  },
+  {
+   "examples": 2,
+   "tasks": 172,
+   "always": {
+    "tasks": 172,
+    "answered": 0.6294715106564333,
+    "wrong": 0.19402224827569867
+   },
+   "asking": {
+    "tasks": 172,
+    "answered": 0.47786906832028564,
+    "wrong": 0.11955384266999197
+   }
+  },
+  {
+   "examples": 3,
+   "tasks": 161,
+   "always": {
+    "tasks": 161,
+    "answered": 0.5314339559702406,
+    "wrong": 0.10492558483573286
+   },
+   "asking": {
+    "tasks": 161,
+    "answered": 0.4740659588394714,
+    "wrong": 0.06856035680533423
+   }
+  },
+  {
+   "examples": 4,
+   "tasks": 153,
+   "always": {
+    "tasks": 153,
+    "answered": 0.5012211497596281,
+    "wrong": 0.08772402742509253
+   },
+   "asking": {
+    "tasks": 153,
+    "answered": 0.4704752763830448,
+    "wrong": 0.04204878376894707
+   }
+  }
+ ],
+ "life": {
+  "jobs": [
+   {
+    "job": "refunds",
+    "title": "Refund requests",
+    "unseen": false,
+    "lives": 5,
+    "went_live": 5,
+    "live_from": 83,
+    "share": 0.877,
+    "wrong_before": 1,
+    "wrong_after": [
+     13,
+     12,
+     34,
+     14,
+     20
+    ],
+    "alarms": 0,
+    "alarm_after": null
+   },
+   {
+    "job": "invoices",
+    "title": "Supplier invoices",
+    "unseen": false,
+    "lives": 5,
+    "went_live": 5,
+    "live_from": 88,
+    "share": 0.8630000000000001,
+    "wrong_before": 4,
+    "wrong_after": [
+     9,
+     17,
+     9,
+     6,
+     15
+    ],
+    "alarms": 3,
+    "alarm_after": 186
+   },
+   {
+    "job": "leave",
+    "title": "Leave requests",
+    "unseen": false,
+    "lives": 5,
+    "went_live": 5,
+    "live_from": 84,
+    "share": 0.8859999999999999,
+    "wrong_before": 3,
+    "wrong_after": [
+     22,
+     16,
+     6,
+     4,
+     18
+    ],
+    "alarms": 2,
+    "alarm_after": 151.5
+   },
+   {
+    "job": "expenses",
+    "title": "Expense reports",
+    "unseen": false,
+    "lives": 5,
+    "went_live": 5,
+    "live_from": 75,
+    "share": 0.8865999999999999,
+    "wrong_before": 0,
+    "wrong_after": [
+     8,
+     4,
+     1,
+     9,
+     17
+    ],
+    "alarms": 5,
+    "alarm_after": 31
+   },
+   {
+    "job": "restock",
+    "title": "Restocking a warehouse",
+    "unseen": false,
+    "lives": 5,
+    "went_live": 5,
+    "live_from": 77,
+    "share": 0.8876,
+    "wrong_before": 0,
+    "wrong_after": [
+     13,
+     6,
+     10,
+     6,
+     2
+    ],
+    "alarms": 5,
+    "alarm_after": 15
+   },
+   {
+    "job": "new_staff",
+    "title": "Accounts for new staff",
+    "unseen": false,
+    "lives": 5,
+    "went_live": 5,
+    "live_from": 76,
+    "share": 0.8870000000000001,
+    "wrong_before": 0,
+    "wrong_after": [
+     14,
+     6,
+     10,
+     15,
+     3
+    ],
+    "alarms": 5,
+    "alarm_after": 16
+   },
+   {
+    "job": "rooms",
+    "title": "Meeting rooms",
+    "unseen": false,
+    "lives": 5,
+    "went_live": 5,
+    "live_from": 77,
+    "share": 0.8872,
+    "wrong_before": 0,
+    "wrong_after": [
+     9,
+     4,
+     5,
+     0,
+     2
+    ],
+    "alarms": 5,
+    "alarm_after": 27
+   },
+   {
+    "job": "parcels",
+    "title": "Where is my parcel",
+    "unseen": false,
+    "lives": 5,
+    "went_live": 5,
+    "live_from": 93,
+    "share": 0.8886,
+    "wrong_before": 0,
+    "wrong_after": [
+     17,
+     6,
+     14,
+     10,
+     7
+    ],
+    "alarms": 2,
+    "alarm_after": 174.5
+   },
+   {
+    "job": "library",
+    "title": "Library returns",
+    "unseen": true,
+    "lives": 5,
+    "went_live": 5,
+    "live_from": 82,
+    "share": 0.8854,
+    "wrong_before": 0,
+    "wrong_after": [
+     4,
+     8,
+     14,
+     3,
+     4
+    ],
+    "alarms": 5,
+    "alarm_after": 19
+   },
+   {
+    "job": "quotes",
+    "title": "Price quotes",
+    "unseen": true,
+    "lives": 5,
+    "went_live": 3,
+    "live_from": 110,
+    "share": 0.583,
+    "wrong_before": 0,
+    "wrong_after": [
+     0,
+     11,
+     0,
+     0,
+     0
+    ],
+    "alarms": 1,
+    "alarm_after": 62
+   },
+   {
+    "job": "reminders",
+    "title": "Payment reminders",
+    "unseen": true,
+    "lives": 5,
+    "went_live": 5,
+    "live_from": 80,
+    "share": 0.8880000000000001,
+    "wrong_before": 0,
+    "wrong_after": [
+     0,
+     4,
+     3,
+     8,
+     17
+    ],
+    "alarms": 5,
+    "alarm_after": 36
+   },
+   {
+    "job": "contacts",
+    "title": "Importing contacts",
+    "unseen": true,
+    "lives": 5,
+    "went_live": 5,
+    "live_from": 75,
+    "share": 0.8874000000000001,
+    "wrong_before": 0,
+    "wrong_after": [
+     13,
+     6,
+     9,
+     15,
+     1
+    ],
+    "alarms": 5,
+    "alarm_after": 15
+   }
+  ],
+  "total": {
+   "early": 10796,
+   "early_wrong": 8,
+   "late": 10372,
+   "late_wrong": 533,
+   "agent": 14832,
+   "agent_wrong": 790,
+   "false_alarms": 0
+  }
+ },
+ "clerk": [
+  {
+   "slips": 0.0,
+   "runs": 5,
+   "tries": 48,
+   "no_code": 14,
+   "answered": 0.4139583333333333,
+   "wrong": 0.1545042778057373,
+   "answered_never_asking": 0.6930208333333333,
+   "wrong_never_asking": 0.2722080264542312
+  },
+  {
+   "slips": 0.0,
+   "runs": 10,
+   "tries": 48,
+   "no_code": 6,
+   "answered": 0.6961458333333334,
+   "wrong": 0.04204698488702678,
+   "answered_never_asking": 0.8120833333333334,
+   "wrong_never_asking": 0.07875833760903027
+  },
+  {
+   "slips": 0.0,
+   "runs": 20,
+   "tries": 48,
+   "no_code": 3,
+   "answered": 0.8857291666666667,
+   "wrong": 0.021404210278725157,
+   "answered_never_asking": 0.9304166666666667,
+   "wrong_never_asking": 0.032915360501567396
+  },
+  {
+   "slips": 0.0,
+   "runs": 40,
+   "tries": 48,
+   "no_code": 4,
+   "answered": 0.9028125,
+   "wrong": 0.007961232260297681,
+   "answered_never_asking": 0.9166666666666666,
+   "wrong_never_asking": 0.013068181818181817
+  },
+  {
+   "slips": 0.05,
+   "runs": 5,
+   "tries": 48,
+   "no_code": 17,
+   "answered": 0.3698958333333333,
+   "wrong": 0.136299633905942,
+   "answered_never_asking": 0.6242708333333333,
+   "wrong_never_asking": 0.27615551476722844
+  },
+  {
+   "slips": 0.05,
+   "runs": 10,
+   "tries": 48,
+   "no_code": 9,
+   "answered": 0.6259375,
+   "wrong": 0.056581793975703114,
+   "answered_never_asking": 0.7165625,
+   "wrong_never_asking": 0.08983863933711295
+  },
+  {
+   "slips": 0.05,
+   "runs": 20,
+   "tries": 48,
+   "no_code": 5,
+   "answered": 0.8445833333333334,
+   "wrong": 0.02997039960532807,
+   "answered_never_asking": 0.88875,
+   "wrong_never_asking": 0.04102203469292077
+  },
+  {
+   "slips": 0.05,
+   "runs": 40,
+   "tries": 48,
+   "no_code": 4,
+   "answered": 0.8936458333333334,
+   "wrong": 0.012588879822823173,
+   "answered_never_asking": 0.9105208333333333,
+   "wrong_never_asking": 0.020249399382221714
+  },
+  {
+   "slips": 0.15,
+   "runs": 5,
+   "tries": 48,
+   "no_code": 27,
+   "answered": 0.2340625,
+   "wrong": 0.24922118380062305,
+   "answered_never_asking": 0.4228125,
+   "wrong_never_asking": 0.41561961074156195
+  },
+  {
+   "slips": 0.15,
+   "runs": 10,
+   "tries": 48,
+   "no_code": 23,
+   "answered": 0.400625,
+   "wrong": 0.11206448257930317,
+   "answered_never_asking": 0.5044791666666667,
+   "wrong_never_asking": 0.1658063183976874
+  },
+  {
+   "slips": 0.15,
+   "runs": 20,
+   "tries": 48,
+   "no_code": 19,
+   "answered": 0.5458333333333333,
+   "wrong": 0.07977099236641222,
+   "answered_never_asking": 0.5955208333333334,
+   "wrong_never_asking": 0.10442539793598041
+  },
+  {
+   "slips": 0.15,
+   "runs": 40,
+   "tries": 48,
+   "no_code": 10,
+   "answered": 0.7558333333333334,
+   "wrong": 0.041207276736493936,
+   "answered_never_asking": 0.7902083333333333,
+   "wrong_never_asking": 0.06287898760875296
+  }
+ ],
+ "first_try": {
+  "tries": 8,
+  "no_code": 1,
+  "asked": 1600,
+  "answered": 1273,
+  "wrong": 0
+ }
+}
