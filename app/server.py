@@ -10,7 +10,9 @@ import threading
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -23,6 +25,19 @@ from .view import code_lines, scales
 
 ROOT = Path(__file__).resolve().parent.parent
 SLIPS = 0.05
+MOST_RUNS = 5_000  # of one job, until someone starts it again; every run is kept
+OWN_PAGES = ("same-origin", "none")
+MAX_BODY = 1_000  # bytes; the longest real request is a few words
+HEADERS = {
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "same-origin",
+}
+# The exported pages start with small inline scripts, so 'unsafe-inline' has to stay for scripts.
+POLICY = (
+    "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; "
+    "img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+)
 SHOWN = ["refunds", "invoices", "leave", "expenses", "restock", "new_staff", "rooms", "parcels", "complaints"]
 
 
@@ -154,6 +169,26 @@ class PolicyRequest(BaseModel):
 
 def create_app(db: str | None = None, start: dict[str, int] | None = None) -> FastAPI:
     app = FastAPI(title="Distill")
+
+    @app.exception_handler(RequestValidationError)
+    async def invalid(_: Request, error: RequestValidationError) -> JSONResponse:
+        # Without the input itself, which can be something JSON cannot repeat, like NaN.
+        return JSONResponse({"detail": [{k: e[k] for k in ("type", "loc", "msg")} for e in error.errors()]}, 422)
+
+    @app.middleware("http")
+    async def guard(request: Request, call_next: Any) -> Response:
+        size = request.headers.get("content-length", "0")
+        if "transfer-encoding" in request.headers or not size.isdigit() or int(size) > MAX_BODY:
+            response: Response = JSONResponse({"detail": "The request is too large."}, 413)
+        elif request.method == "POST" and request.headers.get("sec-fetch-site", "same-origin") not in OWN_PAGES:
+            response = JSONResponse({"detail": "Requests from other sites are not allowed."}, 403)
+        else:
+            response = await call_next(request)
+        response.headers.update(HEADERS)
+        if not request.url.path.startswith(("/docs", "/redoc")):  # those pages load from a CDN
+            response.headers["Content-Security-Policy"] = POLICY
+        return response
+
     store = Store(db or os.environ.get("DISTILL_DB", str(ROOT / "distill.db")))
     desks = {name: Desk(name) for name in SHOWN}
     # A first visit should not be an empty page.
@@ -182,6 +217,8 @@ def create_app(db: str | None = None, start: dict[str, int] | None = None) -> Fa
     def run(name: str, body: RunRequest) -> dict[str, Any]:
         d = desk(name)
         with d.lock:
+            if d.count + body.count > MOST_RUNS:
+                raise HTTPException(409, "This job has had enough runs. Start it again to go on.")
             d.run(body.count)
             store.save(d)
             return d.view()

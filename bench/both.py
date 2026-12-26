@@ -31,6 +31,7 @@ def main() -> None:
             done = None
         space: dict[str, Any] = {}
         if r["best"]:
+            # Written by a model and kept in results/. Read it before you run this on a changed file.
             exec(r["best"]["code"], space)
         for i in range(200):
             case = JOBS[r["job"]].task(50_000_000 + i)

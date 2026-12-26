@@ -50,7 +50,10 @@ class Proxy:
 
 
 def _try_code(code: str, job: str, traces: list[dict], asks: int, out: Any) -> None:
-    """Runs in its own process, because the code came from a model."""
+    """Runs in its own process, so that code from a model can be stopped when it hangs.
+
+    That is not a sandbox: the code can still reach the files and the network of whoever starts it.
+    """
     space: dict[str, Any] = {}
     try:
         exec(code, space)
